@@ -91,7 +91,9 @@ a:hover { color: var(--accent-strong); text-decoration-thickness: 2px; }
 .nav a[aria-current="page"] { font-weight: 600; }
 
 /* Main */
-main { padding: 48px 0 64px; }
+/* Space below the content so it doesn't run into the footer.
+   Top spacing comes from the <br> at the start of each page's <main>. */
+main.wrap { padding-bottom: 64px; }
 
 h1 {
   font-family: var(--display);
@@ -226,5 +228,5 @@ textarea { min-height: 140px; resize: vertical; }
 @media (max-width: 520px) {
   body { font-size: 16px; }
   h1 { font-size: 1.75rem; }
-  main { padding: 32px 0 48px; }
+  main.wrap { padding-bottom: 48px; }
 }
