@@ -3,13 +3,20 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Notes · Richard Lawson</title>
+  <title>Notes · secforta</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=JetBrains+Mono:wght@400;600&family=Space+Grotesk:wght@600;700&display=swap">
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
   <header class="site-header">
     <div class="wrap">
-      <a class="brand" href="index.html">richard<span>@</span>security:~$</a>
+      <a class="brand" href="index.html" aria-label="secforta home">
+        <svg class="logo" viewBox="0 0 32 32" aria-hidden="true"><path class="shield" d="M16 2 28 6v9c0 7.5-5.2 13.2-12 15C9.2 28.2 4 22.5 4 15V6Z"/><circle class="key" cx="16" cy="13.5" r="3.2"/><path class="key" d="M14.5 15.5h3l1 6.5h-5Z"/></svg>
+        <span class="wordmark">sec<span>forta</span></span>
+      </a>
       <nav class="nav" aria-label="Main">
         <a href="index.html">home</a>
         <a href="about.html">about</a>
@@ -61,7 +68,10 @@
   </main>
 
   <footer class="site-footer">
-    <div class="wrap">© 2026 Richard Lawson · Views are my own and not those of my employer.</div>
+    <div class="wrap">
+      <span>© 2026 <strong>sec<span>forta</span></strong> · Richard Lawson</span>
+      <span>Views are my own and not those of my employer.</span>
+    </div>
   </footer>
 
   <script>
@@ -72,8 +82,7 @@
           b.setAttribute('aria-pressed', b === btn ? 'true' : 'false');
         });
         document.querySelectorAll('#notes .note').forEach(function (n) {
-          var show = tag === 'all' || n.dataset.tags.split(' ').indexOf(tag) !== -1;
-          n.hidden = !show;
+          n.hidden = !(tag === 'all' || n.dataset.tags.split(' ').indexOf(tag) !== -1);
         });
       });
     });
