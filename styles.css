@@ -200,6 +200,17 @@ textarea { min-height: 140px; resize: vertical; }
   cursor: pointer;
 }
 
+/* QR code: always dark-on-white so it scans in dark mode too */
+.qr {
+  display: inline-block;
+  background: #ffffff;
+  padding: 8px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  line-height: 0;
+}
+.qr img { display: block; width: 200px; height: 200px; }
+
 /* Footer */
 .site-footer {
   border-top: 1px solid var(--border);
